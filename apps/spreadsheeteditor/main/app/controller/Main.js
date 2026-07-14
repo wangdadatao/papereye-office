@@ -3043,6 +3043,14 @@ define([
                     case 'getMergeData':    this.getMergeData(); break;
                     case 'setOleData':      this.setOleData(data.data); break;
                     case 'getOleData':      this.getOleData(); break;
+                    case 'papereye:navigateToRange':
+                        if (typeof data.data === 'string') {
+                            var reference = data.data.trim();
+                            if (reference && reference.length <= 255 && !/[\u0000-\u001f\u007f]/.test(reference)) {
+                                this.api.asc_findCell(reference);
+                            }
+                        }
+                        break;
                     case 'setAppDisabled':
                         if (this.isAppDisabled===undefined && !data.data) { // first editor opening
                             Common.NotificationCenter.trigger('layout:changed', 'main');

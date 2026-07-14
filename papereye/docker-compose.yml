@@ -1,0 +1,22 @@
+services:
+  papereye-office:
+    build:
+      context: ..
+      dockerfile: papereye/Dockerfile
+      args:
+        ONLYOFFICE_BASE_IMAGE: ${ONLYOFFICE_BASE_IMAGE:-onlyoffice/documentserver:9.4.0}
+    image: ${PAPEREYE_OFFICE_IMAGE:-papereye-office:9.4.0-nav.1}
+    container_name: papereye-office
+    restart: unless-stopped
+    ports:
+      - "${PAPEREYE_OFFICE_PORT:-18090}:80"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env}
+      ALLOW_PRIVATE_IP_ADDRESS: ${ALLOW_PRIVATE_IP_ADDRESS:-false}
+    volumes:
+      - ./runtime/data:/var/www/onlyoffice/Data
+      - ./runtime/logs:/var/log/onlyoffice
+      - ./runtime/lib:/var/lib/onlyoffice
+      - ./runtime/db:/var/lib/postgresql

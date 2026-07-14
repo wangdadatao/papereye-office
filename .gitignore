@@ -26,7 +26,6 @@ apps/**/mobile/dist/*.*
 apps/**/mobile/hot/*.*
 apps/**/mobile/css/*.*
 
-
 # test documents
 apps/presentationeditor/embed/document
 apps/presentationeditor/main/document
@@ -39,3 +38,8 @@ apps/spreadsheeteditor/mobile/offlinedocs
 selenium-debug.log
 **/test/bin
 **/test/reports
+
+# PaperEye generated/runtime files
+papereye/.env
+papereye/runtime/
+papereye/tests/.runtime/

@@ -1,5 +1,23 @@
 [![License](https://img.shields.io/badge/License-GNU%20AGPL%20V3-green.svg?style=flat)](https://www.gnu.org/licenses/agpl-3.0.en.html)
 
+# PaperEye Office
+
+This repository is the **PaperEye Office** fork of ONLYOFFICE `web-apps`, pinned to the
+ONLYOFFICE Docs 9.4.0 source revision used by PaperEye. It keeps the original ONLYOFFICE
+branding and legal notices and adds one integration API for read-only spreadsheet review:
+
+```js
+editor.navigateToSpreadsheetRange("'Second Sheet'!B3:D4");
+```
+
+The call switches worksheets, scrolls to the target and uses the native spreadsheet
+selection without reloading the editor iframe. PaperEye uses it to connect extracted
+`sheet-range` anchors with their source cells.
+
+See [PAPEREYE.md](./PAPEREYE.md) for build, test, upstream-sync and AGPL source-offer details.
+
+---
+
 <h1 > ONLYOFFICE web-apps</h1>
 
 ## 💡 Overview

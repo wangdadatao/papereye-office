@@ -917,6 +917,22 @@
             });
         };
 
+        var _navigateToSpreadsheetRange = function(reference) {
+            if (_config.documentType !== 'cell' && _config.documentType !== 'spreadsheet') {
+                throw new Error('navigateToSpreadsheetRange is available for spreadsheets only');
+            }
+            if (typeof reference !== 'string') {
+                throw new TypeError('Spreadsheet range reference must be a string');
+            }
+
+            reference = reference.trim();
+            if (!reference || reference.length > 255 || /[\u0000-\u001f\u007f]/.test(reference)) {
+                throw new TypeError('Spreadsheet range reference is invalid');
+            }
+
+            _serviceCommand('papereye:navigateToRange', reference);
+        };
+
         return {
             showMessage         : _showMessage,
             processRightsChange : _processRightsChange,
@@ -928,6 +944,7 @@
             processMailMerge    : _processMailMerge,
             downloadAs          : _downloadAs,
             serviceCommand      : _serviceCommand,
+            navigateToSpreadsheetRange: _navigateToSpreadsheetRange,
             attachMouseEvents   : _attachMouseEvents,
             detachMouseEvents   : _detachMouseEvents,
             destroyEditor       : _destroyEditor,
